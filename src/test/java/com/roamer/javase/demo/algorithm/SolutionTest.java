@@ -54,4 +54,15 @@ class SolutionTest {
     void lengthOfLongestSubstring2() {
         assertEquals(6, Solution.lengthOfLongestSubstring2("abbaweasdb"));
     }
+
+    @Test
+    void reverse() {
+        assertEquals(-3621, Solution.reverse(-12630));
+        ;
+    }
+
+    @Test
+    void r() {
+        assertTrue("-1234".matches("-?[1-9]\\d*|0"));
+    }
 }

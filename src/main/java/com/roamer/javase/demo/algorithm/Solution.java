@@ -1,9 +1,6 @@
 package com.roamer.javase.demo.algorithm;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 
 /**
  * 乐扣算法题
@@ -26,7 +23,6 @@ public class Solution {
      *
      * @param nums   数组
      * @param target 目标值
-     *
      * @return {@code int[]}
      */
     static int[] twoSum(int[] nums, int target) {
@@ -65,7 +61,6 @@ public class Solution {
      *
      * @param l1 数字1
      * @param l2 数字2
-     *
      * @return {@code ListNode}
      */
     static ListNode addTwoNumbers(ListNode l1, ListNode l2) {
@@ -124,7 +119,6 @@ public class Solution {
      * 链接：https://leetcode-cn.com/problems/longest-substring-without-repeating-characters
      *
      * @param s 字符串
-     *
      * @return {@code int} 最大不重复子字符串长度
      */
     static int lengthOfLongestSubstring(String s) {
@@ -200,7 +194,6 @@ public class Solution {
      * 链接：https://leetcode-cn.com/problems/longest-palindromic-substring
      *
      * @param s 字符串
-     *
      * @return {@code String} 最大回文子字符串
      */
     public String longestPalindrome(String s) {
@@ -216,4 +209,110 @@ public class Solution {
         return null;
     }
 
+    /**
+     * 给出一个 32 位的有符号整数，你需要将这个整数中每位上的数字进行反转。
+     * 示例 1:
+     * 输入: 123
+     * 输出: 321
+     * 示例 2:
+     * 输入: -123
+     * 输出: -321
+     * 示例 3:
+     * 输入: 120
+     * 输出: 21
+     * 注意:
+     * 假设我们的环境只能存储得下 32 位的有符号整数，则其数值范围为 [−231,  231 − 1]。请根据这个假设，
+     * 如果反转后整数溢出那么就返回 0。
+     * 链接：https://leetcode-cn.com/problems/reverse-integer
+     *
+     * @param x
+     * @return
+     */
+    public static int reverse(int x) {
+        int rev = 0;
+        while (x != 0) {
+            int pop = x % 10;
+            x = x / 10;
+            if (rev > Integer.MAX_VALUE / 10 || (rev == Integer.MAX_VALUE / 10 && pop > 7)) {
+                return 0;
+            }
+            if (rev < Integer.MIN_VALUE / 10 || (rev == Integer.MIN_VALUE / 10 && pop < -8)) {
+                return 0;
+            }
+            rev = rev * 10 + pop;
+        }
+        return rev;
+    }
+
+
+}
+
+class BTree<E> {
+    private Node<E> root = new Node<>(null);
+    private int size;
+
+    public List<E> getData() {
+        return beforeQuery();
+    }
+
+    private List<E> beforeQuery() {
+        if (size < 1) {
+            return Collections.emptyList();
+        }
+        List<E> values = new ArrayList<>(size);
+        return beforeQuery(this.root, values);
+    }
+
+    private List<E> beforeQuery(Node<E> node, List<E> values) {
+        if (Objects.nonNull(node.data)) {
+            values.add(node.data);
+            if (Objects.nonNull(node.left)) {
+                beforeQuery(node.left, values);
+            }
+            if (Objects.nonNull(node.right)) {
+                beforeQuery(node.right, values);
+            }
+        }
+        return values;
+    }
+
+    static class Node<T> {
+        private T data;
+        private Node<T> left;
+        private Node<T> right;
+
+        public Node(T data) {
+            this.data = data;
+        }
+
+        private Node(T data, Node<T> left, Node<T> right) {
+            this.data = data;
+            this.left = left;
+            this.right = right;
+        }
+
+        public T getData() {
+            return data;
+        }
+
+        public void setData(T data) {
+            this.data = data;
+        }
+
+        public Node<T> getLeft() {
+            return left;
+        }
+
+        public void setLeft(Node<T> left) {
+            this.left = left;
+        }
+
+        public Node<T> getRight() {
+            return right;
+        }
+
+        public void setRight(Node<T> right) {
+            this.right = right;
+        }
+    }
 }
