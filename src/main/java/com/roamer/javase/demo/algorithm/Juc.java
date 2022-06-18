@@ -11,49 +11,46 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public class Juc {
 
-    public static void main(String[] args) throws InterruptedException {
-        //        downLatchTest();
-        //cyclicBarrierTest();
-        phaserTest();
-    }
 
-    static void cyclicBarrierTest() throws InterruptedException {
+    public static void cyclicBarrierTest() throws InterruptedException {
         CyclicBarrier cyclicBarrier = new CyclicBarrier(3, () -> System.out.println("执行完毕"));
         ExecutorService executorService = new ThreadPoolExecutor(3, 3, 10, TimeUnit.SECONDS,
-                                                                 new ArrayBlockingQueue<>(1),
-                                                                 new CustomizeThreadFactory("cyclic"));
+                new ArrayBlockingQueue<>(1),
+                new CustomizeThreadFactory("cyclic"));
         for (int i = 0; i < 3; i++) {
             int finalI = i;
             executorService.execute(() -> {
                 try {
                     Thread.sleep(finalI * 1000);
                     System.out.printf("[%s]执行完毕，前面有[%s]个已到达 \n", Thread.currentThread().getName(),
-                                      cyclicBarrier.getNumberWaiting());
+                            cyclicBarrier.getNumberWaiting());
                     cyclicBarrier.await();
+                    System.out.printf("[%s]都到咯 \n", Thread.currentThread().getName());
                 } catch (InterruptedException | BrokenBarrierException e) {
                     e.printStackTrace();
                 }
 
             });
         }
+
+        Thread.sleep(3000);
         executorService.shutdown();
 
     }
 
-    static void downLatchTest() throws InterruptedException {
+    public static void downLatchTest() throws InterruptedException {
         CountDownLatch downLatch = new CountDownLatch(3);
         ExecutorService executorService = new ThreadPoolExecutor(1, 2, 10, TimeUnit.SECONDS,
-                                                                 new ArrayBlockingQueue<>(1),
-                                                                 new CustomizeThreadFactory("down"));
+                new ArrayBlockingQueue<>(1),
+                new CustomizeThreadFactory("down"));
         for (int i = 0; i < 3; i++) {
             executorService.execute(() -> {
                 downLatch.countDown();
                 System.out.printf("[%s]执行完毕，剩余：%s \n", Thread.currentThread().getName(), downLatch.getCount());
-
             });
         }
-        executorService.shutdown();
         downLatch.await();
+        executorService.shutdown();
         System.out.println("执行完毕");
     }
 
@@ -69,7 +66,7 @@ public class Juc {
             }
             SecurityManager s = System.getSecurityManager();
             group = (s != null) ? s.getThreadGroup() : Thread.currentThread().getThreadGroup();
-            this.name = namePrefix + "-" + POOL_NUMBER.getAndIncrement() + "-";
+            this.name = namePrefix + "-" + POOL_NUMBER.getAndIncrement() + "-thread-";
         }
 
         @Override
@@ -85,18 +82,19 @@ public class Juc {
         }
     }
 
-    static void phaserTest() {
+    public static void phaserTest() {
+        System.out.println("准备开始抽奖了，等待各位选手就绪");
         Phaser phaser = new Phaser(5) {
             @Override
             protected boolean onAdvance(int phase, int registeredParties) {
                 switch (phase) {
                     case 0:
-                        System.out.println("人员就绪完毕，当前人数：" + registeredParties);
-                        System.out.println("闯关开始\n");
+                        System.out.println("全部选手就绪完毕，当前人数：" + registeredParties);
+                        System.out.println("准备开始第一关\n");
                         return false;
                     case 1:
-                        System.out.println("第一关完毕，剩余人数：" + registeredParties);
-                        System.out.println("开始最终关卡\n");
+                        System.out.println("第一关结束，剩余人数：" + registeredParties);
+                        System.out.println("准备开始最终关卡\n");
                         return false;
                     case 2:
                         System.out.println("最终关卡通关人数：" + registeredParties);
@@ -142,7 +140,7 @@ public class Juc {
             });
         }
 
-
+        threadSleep(10000);
         executorService.shutdown();
     }
 

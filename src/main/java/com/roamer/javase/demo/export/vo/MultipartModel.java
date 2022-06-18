@@ -3,7 +3,10 @@ package com.roamer.javase.demo.export.vo;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * 多部分数据
@@ -28,6 +31,7 @@ public class MultipartModel extends ExportModel {
         this.exportModel2 = exportModel2;
     }
 
+    @Override
     public List<Map<String, Object>> getDataMapList() {
         List<Map<String, Object>> dataMapList1 = exportModel1.getDataMapList();
         List<Map<String, Object>> dataMapList2 = exportModel2.getDataMapList();

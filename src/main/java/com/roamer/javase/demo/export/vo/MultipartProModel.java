@@ -3,7 +3,6 @@ package com.roamer.javase.demo.export.vo;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -26,6 +25,7 @@ public class MultipartProModel extends ExportModel {
         this.exportModels = exportModels;
     }
 
+    @Override
     public List<Map<String, Object>> getDataMapList() {
         List<List<Map<String, Object>>> allList = exportModels.stream().map(ExportModel::getDataMapList).collect(Collectors.toList());
         int max = allList.stream().mapToInt(List::size).max().getAsInt();
