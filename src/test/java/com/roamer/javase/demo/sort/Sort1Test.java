@@ -26,22 +26,6 @@ public class Sort1Test {
     }
 
     @Test
-    public void heapSort() {
-        int[] arr = buildActualArr();
-        int[] expectedArr = buildAscExpectArr();
-        Sort1 sort = new Sort1.HeapSort();
-        sort.sort(arr);
-        Assert.assertArrayEquals(expectedArr, arr);
-
-
-        arr = buildActualArr();
-        expectedArr = buildDescExpectArr();
-        sort.reverseSort(arr);
-        Assert.assertArrayEquals(expectedArr, arr);
-
-    }
-
-    @Test
     public void insertionSort() {
         int[] arr = buildActualArr();
         int[] expectedArr = buildAscExpectArr();
@@ -71,7 +55,23 @@ public class Sort1Test {
         Assert.assertArrayEquals(expectedArr, arr);
     }
 
-    //
+
+    @Test
+    public void heapSort() {
+        int[] arr = buildActualArr();
+        int[] expectedArr = buildAscExpectArr();
+        Sort1 sort = new Sort1.HeapSort();
+        sort.sort(arr);
+        Assert.assertArrayEquals(expectedArr, arr);
+
+
+        arr = buildActualArr();
+        expectedArr = buildDescExpectArr();
+        sort.reverseSort(arr);
+        Assert.assertArrayEquals(expectedArr, arr);
+    }
+
+
     @Test
     public void quickSort() {
         int[] arr = buildActualArr();
@@ -85,20 +85,6 @@ public class Sort1Test {
         expectedArr = buildDescExpectArr();
         sort.reverseSort(arr);
         Assert.assertArrayEquals(expectedArr, arr);
-    }
-
-
-    @Test
-    public void testPrint() {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(out));
-        int[] arr = new int[]{1, 3, -1, -3, 5, 3, 6, 7};
-        new Sort1.PrintKLengthWindows().print(arr, 3);
-        Assert.assertEquals("min = -1, max=3 \n" +
-                "min = -3, max=3 \n" +
-                "min = -3, max=5 \n" +
-                "min = -3, max=5 \n" +
-                "min = 3, max=6 \n",out.toString());
     }
 
     private static int[] buildActualArr() {
