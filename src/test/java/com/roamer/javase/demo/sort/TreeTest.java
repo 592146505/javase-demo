@@ -1,4 +1,4 @@
-package com.roamer.javase.demo.culture;
+package com.roamer.javase.demo.sort;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -8,8 +8,6 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class TreeTest {
 
