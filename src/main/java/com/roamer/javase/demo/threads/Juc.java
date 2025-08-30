@@ -1,4 +1,4 @@
-package com.roamer.javase.demo.algorithm;
+package com.roamer.javase.demo.threads;
 
 import java.util.Random;
 import java.util.concurrent.*;
@@ -105,6 +105,7 @@ public class Juc {
                 }
             }
         };
+
         ExecutorService executorService = new ThreadPoolExecutor(5, 5, 10, TimeUnit.SECONDS,
                                                                  new ArrayBlockingQueue<>(1),
                                                                  new CustomizeThreadFactory("phaser"));
