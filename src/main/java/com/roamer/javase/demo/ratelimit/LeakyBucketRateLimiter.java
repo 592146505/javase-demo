@@ -1,4 +1,4 @@
-package com.roamer.javase.demo.rate;
+package com.roamer.javase.demo.ratelimit;
 
 /**
  * LeakyBucketRateLimiter

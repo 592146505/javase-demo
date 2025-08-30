@@ -1,10 +1,6 @@
-package com.roamer.javase.demo.rate;
+package com.roamer.javase.demo.ratelimit;
 
 import lombok.extern.slf4j.Slf4j;
-
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
-import java.util.function.LongBinaryOperator;
 
 /**
  * FixedWindowRateLimiter

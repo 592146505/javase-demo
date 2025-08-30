@@ -1,4 +1,4 @@
-package com.roamer.javase.demo.rate;
+package com.roamer.javase.demo.ratelimit;
 
 
 import lombok.extern.slf4j.Slf4j;
